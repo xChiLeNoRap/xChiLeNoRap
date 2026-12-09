@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>xChiLeNoRap - Cuentas GTA PS4 & PS5</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root {
+            --blood: #d90429;
+            --neon-red: #ff1e42;
+            --blood-glow: rgba(255, 30, 66, 0.65);
+            --dark-crimson: #59000f;
+            --bg-dark: #060203;
+            --card-bg: #0f0507;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: #ffffff;
+            font-family: 'Montserrat', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .bg-layer {
+            position: fixed;
+            inset: 0;
+            background: 
+                radial-gradient(circle at center, rgba(15, 2, 4, 0.35) 0%, rgba(5, 1, 2, 0.78) 100%),
+                url('fondo.jpg') center/cover no-repeat;
+            filter: blur(2px) brightness(0.9);
+            transform: scale(1.03);
+            z-index: -2;
+        }
+
+        .particles {
+            position: fixed;
+            inset: 0;
+            background-image: 
+                radial-gradient(2px 2px at 20% 30%, var(--neon-red), transparent),
+                radial-gradient(2px 2px at 80% 20%, var(--blood), transparent),
+                radial-gradient(3px 3px at 40% 70%, var(--neon-red), transparent),
+                radial-gradient(2px 2px at 70% 80%, var(--blood), transparent),
+                radial-gradient(2px 2px at 15% 85%, var(--neon-red), transparent),
+                radial-gradient(3px 3px at 88% 55%, var(--neon-red), transparent);
+            background-size: 400px 400px;
+            animation: floatParticles 16s linear infinite;
+            opacity: 0.55;
+            z-index: -1;
+        }
+
+        @keyframes floatParticles {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-400px); }
+        }
+        .wrapper {
+            width: 100%;
+            max-width: 720px;
+            padding: 40px 20px;
+            text-align: center;
+            z-index: 1;
+        }
+
+        .logo-box {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 20px;
+            animation: floatLogo 4s ease-in-out infinite;
+        }
+
+        @keyframes floatLogo {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .main-logo {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            border: 3px solid var(--neon-red);
+            box-shadow: 0 0 30px var(--blood-glow), inset 0 0 18px var(--blood-glow);
+            object-fit: cover;
+            background: #140507;
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2rem, 5.5vw, 3.4rem);
+            font-weight: 900;
+            color: #ffffff;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            text-shadow: 
+                0 0 8px var(--neon-red),
+                0 0 20px var(--blood),
+                0 0 40px var(--blood);
+            margin-bottom: 8px;
+        }
+
+        .tagline {
+            font-size: 0.95rem;
+            font-weight: 600;
+            letter-spacing: 4px;
+            color: #f0c4cb;
+            text-transform: uppercase;
+            margin-bottom: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .tagline::before, .tagline::after {
+            content: "";
+            height: 1.5px;
+            width: 40px;
+            background: linear-gradient(90deg, transparent, var(--neon-red), transparent);
+            box-shadow: 0 0 8px var(--neon-red);
+        }
+
+        .platforms-grid {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            flex-wrap: wrap;
+        }
+
+        .platform-card {
+            position: relative;
+            width: 275px;
+            border-radius: 18px;
+            padding: 3px;
+            cursor: pointer;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.9), 0 0 22px rgba(217, 4, 41, 0.35);
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .platform-card::before {
+            content: "";
+            position: absolute;
+            width: 160%;
+            height: 160%;
+            background: conic-gradient(
+                from 0deg,
+                transparent 0%,
+                transparent 40%,
+                var(--dark-crimson) 65%,
+                var(--blood) 80%,
+                var(--neon-red) 95%,
+                #ffffff 100%
+            );
+            animation: spinBorder 3.5s linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes spinBorder {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .platform-card:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.95), 0 0 40px var(--blood-glow);
+        }
+
+        .card-inner {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at top, #1d070b 0%, #0b0305 100%);
+            border-radius: 15px;
+            padding: 32px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .card-avatar {
+            width: 95px;
+            height: 95px;
+            border-radius: 50%;
+            border: 2px solid var(--neon-red);
+            box-shadow: 0 0 18px var(--blood-glow);
+            margin-bottom: 18px;
+            object-fit: cover;
+            background: #140507;
+            transition: transform 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .platform-card:hover .card-avatar {
+            transform: scale(1.08);
+        }
+
+        .card-badge {
+            display: inline-block;
+            background: rgba(217, 4, 41, 0.2);
+            color: #ff4d6d;
+            border: 1px solid var(--neon-red);
+            box-shadow: 0 0 10px rgba(255, 30, 66, 0.25);
+            font-size: 0.7rem;
+            font-weight: 800;
+            padding: 3px 12px;
+            border-radius: 20px;
+            letter-spacing: 1.5px;
+            margin-bottom: 10px;
+        }
+
+        .card-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.35rem;
+            font-weight: 900;
+            color: #ffffff;
+            text-shadow: 0 0 10px rgba(255, 30, 66, 0.5);
+            letter-spacing: 1.5px;
+            margin-bottom: 8px;
+        }
+
+        .card-desc {
+            font-size: 0.85rem;
+            color: #c9a3aa;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 1, 2, 0.92);
+            backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 200;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-box {
+            background: #0e0406;
+            border: 2px solid var(--neon-red);
+            box-shadow: 0 0 45px var(--blood-glow), inset 0 0 20px rgba(217, 4, 41, 0.2);
+            border-radius: 16px;
+            width: 100%;
+            max-width: 780px;
+            padding: 28px;
+            position: relative;
+            text-align: left;
+            max-height: 88vh;
+            overflow-y: auto;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 18px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: var(--neon-red);
+            text-shadow: 0 0 10px var(--blood-glow);
+            font-size: 2rem;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .modal-header {
+            font-family: 'Orbitron', sans-serif;
+            color: #ffffff;
+            text-shadow: 0 0 12px var(--neon-red);
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 30, 66, 0.4);
+            padding-bottom: 12px;
+        }
+        .account-item {
+            background: #16070a;
+            border: 1px solid rgba(217, 4, 41, 0.45);
+            box-shadow: 0 0 15px rgba(217, 4, 41, 0.12);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 22px;
+        }
+
+        .account-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        .account-info h3 {
+            color: #ffffff;
+            font-size: 1.15rem;
+            margin-bottom: 5px;
+        }
+
+        .account-info p {
+            color: #d6b4ba;
+            font-size: 0.88rem;
+            line-height: 1.4;
+        }
+
+        .account-price {
+            text-align: right;
+        }
+
+        .price-tag {
+            display: block;
+            font-family: 'Orbitron', sans-serif;
+            color: #ff4d6d;
+            text-shadow: 0 0 10px var(--blood-glow);
+            font-size: 1.25rem;
+            font-weight: 900;
+            margin-bottom: 8px;
+        }
+
+        .buy-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--blood), var(--neon-red));
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 0.82rem;
+            padding: 9px 18px;
+            border-radius: 6px;
+            text-decoration: none;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 0 12px rgba(255, 30, 66, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .buy-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 22px var(--blood-glow);
+        }
+
+        .videos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 14px;
+            margin-top: 10px;
+        }
+
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: #000000;
+            border: 1.5px solid rgba(255, 30, 66, 0.5);
+            box-shadow: 0 0 12px rgba(217, 4, 41, 0.25);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .video-wrapper iframe,
+        .video-wrapper video {
+            width: 100%;
+            height: 100%;
+            border: none;
+            object-fit: cover;
+        }
+
+        .review-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #f0c4cb;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .form-control {
+            width: 100%;
+            background: #16070a;
+            border: 1px solid rgba(217, 4, 41, 0.55);
+            border-radius: 8px;
+            padding: 12px 14px;
+            color: #ffffff;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.92rem;
+            outline: none;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: var(--neon-red);
+            box-shadow: 0 0 12px rgba(255, 30, 66, 0.35);
+        }
+
+        .star-rating {
+            display: flex;
+            gap: 8px;
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+
+        .star-btn {
+            color: #4a1c24;
+            transition: color 0.2s, transform 0.2s;
+            user-select: none;
+        }
+
+        .star-btn.active {
+            color: #ff1e42;
+            text-shadow: 0 0 12px var(--blood-glow);
+        }
+
+        .star-btn:hover {
+            transform: scale(1.15);
+        }
+        .review-card {
+            background: #16070a;
+            border: 1px solid rgba(217, 4, 41, 0.45);
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin-bottom: 14px;
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .review-author {
+            font-weight: 800;
+            color: #ffffff;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .review-platform {
+            font-size: 0.7rem;
+            background: rgba(217, 4, 41, 0.25);
+            border: 1px solid var(--neon-red);
+            color: #ff4d6d;
+            padding: 2px 8px;
+            border-radius: 10px;
+        }
+
+        .review-stars {
+            color: #ff1e42;
+            text-shadow: 0 0 8px var(--blood-glow);
+            letter-spacing: 2px;
+        }
+
+        .review-text {
+            color: #e2c6cb;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 8px;
+        }
+
+        .review-date {
+            font-size: 0.75rem;
+            color: #8f636b;
+            display: block;
+            text-align: right;
+        }
+
+        .wa-float {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 10px;
+            z-index: 150;
+        }
+
+        .wa-tooltip {
+            background: #120406;
+            color: #ffffff;
+            border: 1px solid var(--neon-red);
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.8), 0 0 12px rgba(255, 30, 66, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .wa-dot {
+            width: 8px;
+            height: 8px;
+            background: #25d366;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #25d366;
+        }
+
+        .wa-circle {
+            width: 58px;
+            height: 58px;
+            background: #25d366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 20px rgba(37, 211, 102, 0.5);
+            transition: transform 0.25s ease;
+        }
+
+        .wa-circle:hover {
+            transform: scale(1.12);
+        }
+
+        .wa-circle svg {
+            width: 30px;
+            height: 30px;
+            fill: #ffffff;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-layer"></div>
+    <div class="particles"></div>
+
+    <div class="wrapper">
+        <div class="logo-box">
+            <img src="logo1.png" alt="Logo xChiLeNoRap" class="main-logo" onerror="this.src='https://placeholder.com'">
+        </div>
+
+        <h1>xChiLeNoRap</h1>
+        <p class="tagline">VENTA DE CUENTAS GTA • ENTREGA INMEDIATA</p>
+
+        <div class="platforms-grid">
+            <div class="platform-card" onclick="openModal('ps4')">
+                <div class="card-inner">
+                    <img src="logo2.jpg" alt="Cuentas PS4" class="card-avatar" onerror="this.src='https://placeholder.com'">
+                    <div><span class="card-badge">PLAYSTATION 4</span></div>
+                    <h2 class="card-title">CUENTAS PS4</h2>
+                    <p class="card-desc">Ver catálogo y videos →</p>
+                </div>
+            </div>
+
+            <div class="platform-card" onclick="openModal('ps5')">
+                <div class="card-inner">
+                    <img src="logo3.jpg" alt="Cuentas PS5" class="card-avatar" onerror="this.src='https://placeholder.com'">
+                    <div><span class="card-badge">PLAYSTATION 5</span></div>
+                    <h2 class="card-title">CUENTAS PS5</h2>
+                    <p class="card-desc">Ver catálogo y videos →</p>
+                </div>
+            </div>
+
+            <div class="platform-card" onclick="openCreateReviewModal()">
+                <div class="card-inner">
+                    <div class="card-avatar">
+                        <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#ff1e42" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 20h9"></path>
+                            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                        </svg>
+                    </div>
+                    <div><span class="card-badge">OPINIÓN</span></div>
+                    <h2 class="card-title">CREAR RESEÑA</h2>
+                    <p class="card-desc">Califica tu compra aquí →</p>
+                </div>
+            </div>
+
+            <div class="platform-card" onclick="openViewReviewsModal()">
+                <div class="card-inner">
+                    <div class="card-avatar">
+                        <svg width="42" height="42" viewBox="0 0 24 24" fill="#ff1e42" stroke="#ff1e42" stroke-width="1.5">
+                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                        </svg>
+                    </div>
+                    <div><span class="card-badge">CLIENTES</span></div>
+                    <h2 class="card-title">VER RESEÑAS</h2>
+                    <p class="card-desc">Ver referencias reales →</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="catalogModal" onclick="closeOutside(event, 'catalogModal')">
+        <div class="modal-box">
+            <button class="close-btn" onclick="closeModal('catalogModal')">&times;</button>
+            <h2 class="modal-header" id="modalTitle">CUENTAS DISPONIBLES</h2>
+            <div id="accountsList"></div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="createReviewModal" onclick="closeOutside(event, 'createReviewModal')">
+        <div class="modal-box" style="max-width: 520px;">
+            <button class="close-btn" onclick="closeModal('createReviewModal')">&times;</button>
+            <h2 class="modal-header">CREAR UNA RESEÑA</h2>
+            <form class="review-form" onsubmit="submitReview(event)">
+                <div class="form-group">
+                    <label>Tu Nombre o Usuario</label>
+                    <input type="text" id="revName" class="form-control" placeholder="Ej: Carlos_GTA" required maxlength="30">
+                </div>
+                <div class="form-group">
+                    <label>Plataforma Comprada</label>
+                    <select id="revPlatform" class="form-control">
+                        <option value="PS4">PlayStation 4</option>
+                        <option value="PS5">PlayStation 5</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Calificación</label>
+                    <div class="star-rating" id="starContainer">
+                        <span class="star-btn active" onclick="setRating(1)">★</span>
+                        <span class="star-btn active" onclick="setRating(2)">★</span>
+                        <span class="star-btn active" onclick="setRating(3)">★</span>
+                        <span class="star-btn active" onclick="setRating(4)">★</span>
+                        <span class="star-btn active" onclick="setRating(5)">★</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Tu Comentario</label>
+                    <textarea id="revComment" class="form-control" rows="4" placeholder="Escribe tu experiencia con la entrega y la cuenta..." required maxlength="300"></textarea>
+                </div>
+                <button type="submit" class="buy-btn" id="submitRevBtn" style="width: 100%; padding: 14px; font-size: 0.95rem;">Publicar Reseña</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="viewReviewsModal" onclick="closeOutside(event, 'viewReviewsModal')">
+        <div class="modal-box">
+            <button class="close-btn" onclick="closeModal('viewReviewsModal')">&times;</button>
+            <h2 class="modal-header">RESEÑAS DE CLIENTES</h2>
+            <div id="reviewsListContainer"></div>
+        </div>
+    </div>
+
+    <div class="wa-float">
+        <div class="wa-tooltip"><span class="wa-dot"></span> Te respondemos rápido</div>
+        <a href="https://wa.me" target="_blank" class="wa-circle" aria-label="WhatsApp">
+            <svg viewBox="0 0 32 32">
+                <path d="M16 2a13 13 0 0 0-11 19.9L3 29l7.3-1.9A13 13 0 1 0 16 2zm0 23.8a10.8 10.8 0 0 1-5.5-1.5l-.4-.2-4.3 1.1 1.1-4.2-.3-.4A10.8 10.8 0 1 1 16 25.8zm5.9-8.1c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.8 8.8 0 0 1-2.6-1.6 9.8 9.8 0 0 1-1.8-2.2c-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5s0-.4 0-.5-.7-1.7-1-2.3-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.4 1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.9-.8 2.1-1.5s.3-1.4.2-1.5-.3-.2-.6-.4z"/>
+            </svg>
+        </a>
+    </div>
+    <script>
+        const TU_WHATSAPP = "56942657782";
+
+        const catalogo = {
+            ps4: [
+                {
+                    titulo: "Cuenta PS4 Vip",
+                    detalles: "Nivel 43 • $27 Millones • 2 Personaje • Fast Run + Magic Slot",
+                    precio: "$80 USD",
+                    video1: "aqui",
+                    video2: "aqui"
+                },
+                {
+                    titulo: "N/A",
+                    detalles: " •  •  • ",
+                    precio: "$USD",
+                    video1: "aqui",
+                    video2: "aqui"
+                }
+            ],
+            ps5: [
+                {
+                    titulo: "N/A",
+                    detalles: " •  •  • ",
+                    precio: "$USD",
+                    video1: "aqui",
+                    video2: "aqui"
+                },
+                {
+                    titulo: "Cuenta OG",
+                    detalles: "Nivel 31 • $46 Millones • Propiedades • Fast Run • 2 Personaje + OG Magic Slot",
+                    precio: "$120 USD",
+                    video1: "aqui",
+                    video2: "aqui"
+                }
+            ]
+        };
+
+        function renderVideo(url) {
+            if (!url || url === "aqui") return '';
+            if (url.includes('youtube.com') || url.includes('youtu.be')) {
+                let videoId = '';
+                if (url.includes('v=')) {
+                    videoId = url.split('v=')[1].split('&')[0];
+                } else if (url.includes('youtu.be/')) {
+                    videoId = url.split('youtu.be/')[1].split('?')[0];
+                } else if (url.includes('shorts/')) {
+                    videoId = url.split('shorts/')[1].split('?')[0];
+                }
+                return `<div class="video-wrapper"><iframe src="https://youtube.com{videoId}" allowfullscreen></iframe></div>`;
+            } else {
+                return `<div class="video-wrapper"><video src="${url}" controls preload="metadata"></video></div>`;
+            }
+        }
+
+        function openModal(plataforma) {
+            const modal = document.getElementById('catalogModal');
+            const title = document.getElementById('modalTitle');
+            const list = document.getElementById('accountsList');
+
+            title.textContent = plataforma === 'ps4' ? 'xChiLeNoRap — CUENTAS PS4' : 'xChiLeNoRap — CUENTAS PS5';
+            list.innerHTML = '';
+
+            catalogo[plataforma].forEach(cuenta => {
+                const mensaje = encodeURIComponent(`Hola xChiLeNoRap, me interesa comprar: ${cuenta.titulo} (${cuenta.precio})`);
+                list.innerHTML += `
+                    <div class="account-item">
+                        <div class="account-top">
+                            <div class="account-info">
+                                <h3>${cuenta.titulo}</h3>
+                                <p>${cuenta.detalles}</p>
+                            </div>
+                            <div class="account-price">
+                                <span class="price-tag">${cuenta.precio}</span>
+                                <a href="https://wa.me{TU_WHATSAPP}?text=${mensaje}" target="_blank" class="buy-btn">Comprar</a>
+                            </div>
+                        </div>
+                        <div class="videos-grid">
+                            ${renderVideo(cuenta.video1)}
+                            ${renderVideo(cuenta.video2)}
+                        </div>
+                    </div>
+                `;
+            });
+
+            modal.classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+            if (modalId === 'catalogModal') {
+                document.getElementById('accountsList').innerHTML = '';
+            }
+        }
+
+        function closeOutside(e, modalId) {
+            if (e.target.id === modalId) closeModal(modalId);
+        }
+
+        let selectedRating = 5;
+
+        function setRating(stars) {
+            selectedRating = stars;
+            const starBtns = document.querySelectorAll('.star-btn');
+            starBtns.forEach((btn, index) => {
+                btn.classList.toggle('active', index < stars);
+            });
+        }
+
+        function openCreateReviewModal() {
+            setRating(5);
+            document.getElementById('createReviewModal').classList.add('active');
+        }
+
+        function openViewReviewsModal() {
+            const modal = document.getElementById('viewReviewsModal');
+            const container = document.getElementById('reviewsListContainer');
+            modal.classList.add('active');
+
+            const localData = localStorage.getItem('xchilenorap_reviews');
+            const reviews = localData ? JSON.parse(localData) : [];
+            renderReviewsList(reviews);
+        }
+
+        function submitReview(e) {
+            e.preventDefault();
+            const nombre = document.getElementById('revName').value.trim();
+            const plataforma = document.getElementById('revPlatform').value;
+            const comentario = document.getElementById('revComment').value.trim();
+            const fecha = new Date().toLocaleDateString('es-CL', { day: '2-digit', month: 'short', year: 'numeric' });
+
+            const actuales = JSON.parse(localStorage.getItem('xchilenorap_reviews') || '[]');
+            actuales.unshift({ nombre, plataforma, estrellas: selectedRating, comentario, fecha });
+            localStorage.setItem('xchilenorap_reviews', JSON.stringify(actuales));
+
+            document.getElementById('revName').value = '';
+            document.getElementById('revComment').value = '';
+            closeModal('createReviewModal');
+            openViewReviewsModal();
+        }
+
+        function escapeHTML(str) {
+            return str.replace(/[&<>'"]/g, tag => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
+            }[tag]));
+        }
+
+        function renderReviewsList(reviews) {
+            const container = document.getElementById('reviewsListContainer');
+            if (!reviews || reviews.length === 0) {
+                container.innerHTML = '<p style="color:#c9a3aa; text-align:center; padding: 20px;">Aún no hay reseñas. ¡Sé el primero en dejar la tuya!</p>';
+                return;
+            }
+
+            container.innerHTML = reviews.map(rev => {
+                const estrellasStr = '★'.repeat(rev.estrellas) + '☆'.repeat(5 - rev.estrellas);
+                return `
+                    <div class="review-card">
+                        <div class="review-header">
+                            <div class="review-author">
+                                <span>${escapeHTML(rev.nombre)}</span>
+                                <span class="review-platform">${escapeHTML(rev.plataforma)}</span>
+                            </div>
+                            <div class="review-stars">${estrellasStr}</div>
+                        </div>
+                        <p class="review-text">${escapeHTML(rev.comentario)}</p>
+                        <span class="review-date">${escapeHTML(rev.fecha)}</span>
+                    </div>
+                `;
+            }).join('');
+        }
+    </script>
+</body>
+</html>
